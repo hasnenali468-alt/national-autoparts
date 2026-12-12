@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Autoparts — Smart Autoparts Store for Retailers &amp; Mechanics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Strip -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="pulse-dot"></span>
+        <span data-i18n="utilityMsg">Same-Day Dispatch for Orders Before 4 PM • GST Billing Available</span>
+      </div>
+      <div class="utility-right">
+        <button id="langToggle" class="pill-toggle" type="button" title="Switch Language">
+          <span class="lang-badge">EN / हिं</span>
+          <span id="langLabel">Hinglish Mode</span>
+        </button>
+        <label class="gst-switch" title="Show Prices With or Without GST">
+          <input type="checkbox" id="gstToggle" />
+          <span class="switch-track"></span>
+          <span class="switch-label" data-i18n="inclGst">Incl. GST</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="National Autoparts Home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#0F172A"/>
+            <path d="M18 7L20.4 10.6L24.7 10.1L25.2 14.4L28.8 16.8L26.9 20.6L28.1 24.7L24.1 26.3L22.5 30.3L18.4 29.1L14.6 31L12.2 27.4L7.9 27.9L7.4 23.6L3.8 21.2L5.7 17.4L4.5 13.3L8.5 11.7L10.1 7.7L14.2 8.9L18 7Z" stroke="#EA580C" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="18" cy="19" r="5" stroke="#F8FAFC" stroke-width="2.2"/>
+            <circle cx="18" cy="19" r="1.8" fill="#EA580C"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">National <span class="brand-pro">Autoparts</span></span>
+          <span class="brand-sub" data-i18n="brandSub">Retailer Wholesale Hub</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search part, OEM no., Splendor, Swift..."
+          autocomplete="off"
+        />
+        <kbd class="search-kbd">/</kbd>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button id="openQuickOrderBtn" class="btn btn-outline btn-sm" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+          <span data-i18n="quickPad">Quick Bulk Pad</span>
+        </button>
+
+        <button id="openCartBtn" class="btn btn-primary cart-trigger" type="button" aria-label="Open Cart">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span data-i18n="cartBtn">Cart</span>
+          <span id="headerCartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Smart Vehicle Finder -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-tag" data-i18n="heroBadge">DIRECT FACTORY &amp; OEM RATES</span>
+          <span class="eyebrow-stat" data-i18n="heroStat">No Minimum Order • Instant GST Bill</span>
+        </div>
+        <h1 data-i18n="heroTitle">Genuine Autoparts for Your Shop, Straight at Wholesale Rates.</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Built specially for small autoparts retailers &amp; workshops. Order single pieces or bulk packs in 2 clicks, unlock automatic slab discounts, and pay via UPI, Cash on Delivery, or 14-Day Retailer Khata.
+        </p>
+
+        <!-- Retailer Trust Pills -->
+        <div class="retailer-perks">
+          <div class="perk-chip">
+            <span class="perk-icon">⚡</span>
+            <div>
+              <strong data-i18n="perk1Title">Extra 5–12% Bulk Off</strong>
+              <span data-i18n="perk1Sub">Auto-applied on 5+ &amp; 10+ pcs</span>
+            </div>
+          </div>
+          <div class="perk-chip">
+            <span class="perk-icon">🧾</span>
+            <div>
+              <strong data-i18n="perk2Title">100% GST Input Credit</strong>
+              <span data-i18n="perk2Sub">Instant HSN Tax Invoice</span>
+            </div>
+          </div>
+          <div class="perk-chip">
+            <span class="perk-icon">🚚</span>
+            <div>
+              <strong data-i18n="perk3Title">UPI, COD &amp; Khata Pay</strong>
+              <span data-i18n="perk3Sub">Easy returns on sealed packs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Vehicle Part Finder Card -->
+      <div class="finder-card">
+        <div class="finder-header">
+          <div>
+            <span class="finder-step" data-i18n="finderTag">2-TAP VEHICLE FINDER</span>
+            <h2 data-i18n="finderTitle">Select Vehicle &amp; Brand</h2>
+          </div>
+          <button id="resetFiltersBtn" class="link-reset" type="button" data-i18n="resetAll">Reset</button>
+        </div>
+
+        <div class="vehicle-tabs" role="tablist" aria-label="Vehicle Type">
+          <button class="v-tab active" data-vehicle="all" type="button">
+            <span>🔧</span> <span data-i18n="vAll">All Vehicles</span>
+          </button>
+          <button class="v-tab" data-vehicle="2W" type="button">
+            <span>🏍️</span> <span data-i18n="v2W">2-Wheeler</span>
+          </button>
+          <button class="v-tab" data-vehicle="4W" type="button">
+            <span>🚗</span> <span data-i18n="v4W">Car / SUV</span>
+          </button>
+          <button class="v-tab" data-vehicle="3W" type="button">
+            <span>🛺</span> <span data-i18n="v3W">3W / LCV</span>
+          </button>
+        </div>
+
+        <div class="finder-selects">
+          <div class="field-group">
+            <label for="brandFilter" data-i18n="brandLabel">Vehicle Brand</label>
+            <select id="brandFilter">
+              <option value="all">All Brands (Hero, Maruti, Bajaj, Tata...)</option>
+              <option value="Hero">Hero MotoCorp</option>
+              <option value="Honda">Honda (2W &amp; 4W)</option>
+              <option value="Bajaj">Bajaj Auto</option>
+              <option value="TVS">TVS Motor</option>
+              <option value="Maruti">Maruti Suzuki</option>
+              <option value="Hyundai">Hyundai</option>
+              <option value="Tata">Tata / LCV</option>
+              <option value="Universal">Universal Fit (All Vehicles)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="sortSelect" data-i18n="sortLabel">Sort Catalog By</label>
+            <select id="sortSelect">
+              <option value="popular">Fastest Moving (Retailer Choice)</option>
+              <option value="margin">Highest Retailer Margin %</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="finder-footer">
+          <div class="live-match">
+            <strong id="matchCount">12</strong> <span data-i18n="partsFound">parts ready for dispatch</span>
+          </div>
+          <a href="#catalogSection" class="btn btn-primary btn-sm" data-i18n="browseNow">Browse Parts ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main id="catalogSection" class="container main-content">
+    <!-- Category Filter Bar -->
+    <div class="catalog-toolbar">
+      <div class="category-pills" id="categoryPills">
+        <button class="cat-pill active" data-category="all" type="button">All Parts</button>
+        <button class="cat-pill" data-category="Brakes" type="button">Brakes &amp; Clutch</button>
+        <button class="cat-pill" data-category="Engine" type="button">Engine Oil &amp; Filters</button>
+        <button class="cat-pill" data-category="Electrical" type="button">Electrical &amp; Lights</button>
+        <button class="cat-pill" data-category="Drive" type="button">Chain &amp; Suspension</button>
+      </div>
+
+      <div class="retailer-mode-note">
+        <span class="badge-live">LIVE WHOLESALE SLABS</span>
+        <span data-i18n="slabTip">Add 5+ pcs for 5% off, 10+ pcs for 10% off</span>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="product-grid" aria-live="polite">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">🔍</div>
+      <h3 data-i18n="emptyTitle">No matching autoparts found</h3>
+      <p data-i18n="emptyDesc">Try clearing your search or selecting "All Vehicles" &amp; "All Brands".</p>
+      <button id="emptyResetBtn" class="btn btn-primary" type="button" data-i18n="showAllBtn">Show All Parts</button>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Retailer Bar (visible when cart has items) -->
+  <div id="stickyCartBar" class="sticky-cart-bar hidden">
+    <div class="container sticky-bar-inner">
+      <div class="sticky-summary">
+        <span class="sticky-count"><strong id="stickyCount">0</strong> <span data-i18n="itemsInCart">items in cart</span></span>
+        <span class="sticky-sep">•</span>
+        <span class="sticky-savings"><span data-i18n="youSave">Retailer Profit/Savings:</span> <strong id="stickySavings">₹0</strong></span>
+      </div>
+      <div class="sticky-actions">
+        <div class="sticky-total">
+          <small data-i18n="payable">Payable</small>
+          <strong id="stickyTotal">₹0</strong>
+        </div>
+        <button id="stickyCheckoutBtn" class="btn btn-primary" type="button" data-i18n="viewCartPay">
+          View Cart &amp; Pay →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>National Autoparts</strong> — <span data-i18n="footerTag">Smart Wholesale Autoparts Platform for Small Retailers &amp; Mechanics</span>
+      </div>
+      <div class="footer-meta">
+        <span>UPI • RuPay/Cards • NetBanking • COD • 14-Day Retailer Khata</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 data-i18n="cartTitle">Your Retailer Order</h2>
+        <p id="drawerSubtitle" class="drawer-sub">0 items • Bulk slab discounts auto-applied</p>
+      </div>
+      <button id="closeCartBtn" class="icon-close" type="button" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div id="cartItemsWrap" class="drawer-body">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <div id="cartFooter" class="drawer-footer">
+      <div class="cart-breakdown">
+        <div class="bd-row">
+          <span data-i18n="mrpTotal">Total MRP Value</span>
+          <span id="cartMrpTotal" class="strike-val">₹0</span>
+        </div>
+        <div class="bd-row savings-row">
+          <span data-i18n="wholesaleDiscount">Retailer Margin + Bulk Discount</span>
+          <span id="cartSavings">-₹0</span>
+        </div>
+        <div class="bd-row">
+          <span data-i18n="taxableAmt">Taxable Wholesale Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="bd-row">
+          <span>GST (CGST + SGST)</span>
+          <span id="cartGst">₹0</span>
+        </div>
+        <div class="bd-row">
+          <span data-i18n="deliveryFee">Dispatch / Delivery</span>
+          <span id="cartDelivery">FREE</span>
+        </div>
+        <div class="bd-divider"></div>
+        <div class="bd-row total-row">
+          <strong data-i18n="grandTotal">Grand Total</strong>
+          <strong id="cartGrandTotal">₹0</strong>
+        </div>
+      </div>
+
+      <button id="proceedCheckoutBtn" class="btn btn-primary btn-block btn-lg" type="button" data-i18n="proceedPay">
+        Proceed to Payment Methods →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick Bulk Order Pad Modal (Retailer Fast Parcha) -->
+  <div id="quickOrderModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quickOrderHeading">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="finder-step">FAST PARCHA / BULK ENTRY</span>
+          <h2 id="quickOrderHeading" data-i18n="quickPadTitle">Retailer Quick Bulk Order Pad</h2>
+        </div>
+        <button id="closeQuickOrderBtn" class="icon-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-lead" data-i18n="quickPadDesc">
+        Enter quantities directly across fast-moving parts and add your entire shop restock list to cart in one click.
+      </p>
+      <div class="quick-table-wrap">
+        <table class="quick-table">
+          <thead>
+            <tr>
+              <th>OEM / Part</th>
+              <th>Vehicle Fit</th>
+              <th>Wholesale Rate</th>
+              <th>Qty</th>
+            </tr>
+          </thead>
+          <tbody id="quickOrderBody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <span id="quickOrderSummary" class="quick-sum">0 parts selected</span>
+        <div class="modal-actions">
+          <button id="cancelQuickOrderBtn" class="btn btn-outline" type="button">Cancel</button>
+          <button id="addAllQuickBtn" class="btn btn-primary" type="button" data-i18n="addAllToCart">Add All Selected to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment & Checkout Modal -->
+  <div id="checkoutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div>
+          <span class="finder-step">STEP 2 OF 2 • SECURE CHECKOUT</span>
+          <h2 id="checkoutHeading" data-i18n="checkoutTitle">Shop Details &amp; Payment Method</h2>
+        </div>
+        <button id="closeCheckoutBtn" class="icon-close" type="button" aria-label="Close Checkout">✕</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-grid">
+        <!-- Left Column: Shop & Delivery -->
+        <div class="checkout-col">
+          <h3 class="section-mini-title" data-i18n="shopDetails">1. Retailer / Workshop Details</h3>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="shopName">Shop / Garage Name *</label>
+              <input id="shopName" type="text" required placeholder="e.g. Sharma Auto Spares" />
+            </div>
+            <div class="field-group">
+              <label for="ownerPhone">Mobile Number (WhatsApp) *</label>
+              <input id="ownerPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile no." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="gstinInput">GSTIN Number (Optional for Tax Credit)</label>
+              <input id="gstinInput" type="text" maxlength="15" placeholder="e.g. 07AABCU9603R1ZM" />
+            </div>
+            <div class="field-group">
+              <label for="pincodeInput">Delivery Pincode *</label>
+              <input id="pincodeInput" type="text" required pattern="[0-9]{6}" maxlength="6" placeholder="e.g. 110006" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="shopAddress">Full Shop Address / Transport Hub *</label>
+            <textarea id="shopAddress" rows="2" required placeholder="Shop No., Market Name, City, Landmark..."></textarea>
+          </div>
+
+          <div class="order-mini-recap">
+            <div class="recap-row">
+              <span>Items Total:</span>
+              <strong id="coItemCount">0 pcs</strong>
+            </div>
+            <div class="recap-row">
+              <span>Retailer Savings:</span>
+              <strong id="coSavings" class="text-green">₹0</strong>
+            </div>
+            <div class="recap-row recap-grand">
+              <span>Total Payable (Incl. GST):</span>
+              <strong id="coTotalPayable">₹0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Payment Methods -->
+        <div class="checkout-col">
+          <h3 class="section-mini-title" data-i18n="selectPayMethod">2. Choose Payment Method</h3>
+
+          <div class="payment-options" role="radiogroup" aria-label="Payment Methods">
+            <label class="pay-option selected" data-method="upi">
+              <input type="radio" name="paymentMethod" value="upi" checked />
+              <div class="pay-option-head">
+                <span class="pay-icon">📱</span>
+                <div>
+                  <strong>UPI Instant Pay (0% Fee)</strong>
+                  <small>GPay, PhonePe, Paytm, BHIM QR</small>
+                </div>
+                <span class="pay-badge">FASTEST</span>
+              </div>
+            </label>
+
+            <label class="pay-option" data-method="cod">
+              <input type="radio" name="paymentMethod" value="cod" />
+              <div class="pay-option-head">
+                <span class="pay-icon">💵</span>
+                <div>
+                  <strong>Cash on Delivery (COD) / Pay at Shop</strong>
+                  <small>Pay cash or scan QR when parts arrive</small>
+                </div>
+                <span class="pay-badge badge-neutral">POPULAR</span>
+              </div>
+            </label>
+
+            <label class="pay-option" data-method="card">
+              <input type="radio" name="paymentMethod" value="card" />
+              <div class="pay-option-head">
+                <span class="pay-icon">💳</span>
+                <div>
+                  <strong>Debit / Credit / RuPay Card</strong>
+                  <small>Visa, Mastercard, RuPay Business</small>
+                </div>
+              </div>
+            </label>
+
+            <label class="pay-option" data-method="netbanking">
+              <input type="radio" name="paymentMethod" value="netbanking" />
+              <div class="pay-option-head">
+                <span class="pay-icon">🏦</span>
+                <div>
+                  <strong>Net Banking (NEFT / IMPS)</strong>
+                  <small>SBI, HDFC, ICICI, Axis, Kotak</small>
+                </div>
+              </div>
+            </label>
+
+            <label class="pay-option" data-method="khata">
+              <input type="radio" name="paymentMethod" value="khata" />
+              <div class="pay-option-head">
+                <span class="pay-icon">📒</span>
+                <div>
+                  <strong>14-Day Retailer Khata (Pay Later)</strong>
+                  <small>0% interest credit up to ₹25,000 for verified shops</small>
+                </div>
+                <span class="pay-badge badge-khata">B2B CREDIT</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Dynamic Payment Method Details Panel -->
+          <div id="paymentPanel" class="payment-panel">
+            <!-- Populated dynamically based on selected payment method -->
+          </div>
+
+          <button id="placeOrderBtn" class="btn btn-primary btn-block btn-lg" type="submit">
+            Confirm &amp; Place Order (<span id="btnPayAmount">₹0</span>)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Confirmation & GST Invoice Modal -->
+  <div id="invoiceModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="invoiceHeading">
+    <div class="modal-card modal-lg">
+      <div class="invoice-success-banner">
+        <div class="success-check">✓</div>
+        <div>
+          <h2 id="invoiceHeading">Order Confirmed! Dispatch Scheduled</h2>
+          <p id="invoiceSubtext">Order #NA-0000 • Tax Invoice Ready</p>
+        </div>
+      </div>
+
+      <div id="invoiceBody" class="invoice-box">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="modal-footer no-print">
+        <button id="printInvoiceBtn" class="btn btn-outline" type="button">🖨️ Print / Save GST Bill</button>
+        <button id="newOrderBtn" class="btn btn-primary" type="button">Done &amp; Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
